@@ -14,7 +14,7 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "deploy" / "release-manifest.json"
 ASP_DOC_PATH = ROOT / "asp-doc"
-PROJECT_REPOSITORY = "FunnyWolf/agentic-soc-platform"
+PROJECT_REPOSITORY = "Absolute-Martial/Claim-Society"
 
 KNOWN_SURFACES = {
     "cli_version",
@@ -340,15 +340,15 @@ def check_quickstart_deployment_docs(manifest: Manifest, failures: list[str]) ->
 def upgrade_block(manifest: Manifest, lang: str) -> str:
     if lang == "zh":
         body = f"""```text
-ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
-ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
+ASP_BACKEND_IMAGE=ghcr.io/absolute-martial/claim-society/asp-backend:<version>
+ASP_FRONTEND_IMAGE=ghcr.io/absolute-martial/claim-society/asp-frontend:<version>
 ```
 
 `<version>` 使用目标 Release 的版本号，例如 `{manifest.version}`。"""
     else:
         body = f"""```text
-ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
-ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
+ASP_BACKEND_IMAGE=ghcr.io/absolute-martial/claim-society/asp-backend:<version>
+ASP_FRONTEND_IMAGE=ghcr.io/absolute-martial/claim-society/asp-frontend:<version>
 ```
 
 Use the target Release version for `<version>`, for example `{manifest.version}`."""
@@ -358,8 +358,8 @@ Use the target Release version for `<version>`, for example `{manifest.version}`
 def bootstrap_upgrade(text: str, expected: str) -> str:
     pattern = re.compile(
         r"```text\n"
-        r"ASP_BACKEND_IMAGE=ghcr\.io/funnywolf/agentic-soc-platform/asp-backend:<version>\n"
-        r"ASP_FRONTEND_IMAGE=ghcr\.io/funnywolf/agentic-soc-platform/asp-frontend:<version>\n"
+        r"ASP_BACKEND_IMAGE=ghcr\.io/absolute-martial/claim-society/asp-backend:<version>\n"
+        r"ASP_FRONTEND_IMAGE=ghcr\.io/absolute-martial/claim-society/asp-frontend:<version>\n"
         r"```\n\n"
         r"(?:`<version>` 使用目标 Release 的版本号，例如 `[^`]+`。|"
         r"Use the target Release version for `<version>`, for example `[^`]+`\.)",

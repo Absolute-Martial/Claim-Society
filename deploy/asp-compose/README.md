@@ -216,8 +216,8 @@ Before upgrading, complete a full stopped backup.
 Edit `.env` and update image tags to the target version:
 
 ```text
-ASP_BACKEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-backend:<version>
-ASP_FRONTEND_IMAGE=ghcr.io/funnywolf/agentic-soc-platform/asp-frontend:<version>
+ASP_BACKEND_IMAGE=ghcr.io/absolute-martial/claim-society/asp-backend:<version>
+ASP_FRONTEND_IMAGE=ghcr.io/absolute-martial/claim-society/asp-frontend:<version>
 ```
 
 Run the upgrade:
