@@ -1,12 +1,6 @@
 ![cover](img/img.png)
 
-<h1 align="center">Agentic SOC Platform</h1>
-
-<p align="center">
-  <a href="https://asp.viperrtp.com/zh/asp/quick-start/deployment/">快速开始</a> ·
-  <a href="https://asp.viperrtp.com/zh/asp/overview/">了解产品</a> ·
-  <a href="https://asp.viperrtp.com/zh/asp/workspace/case/">工作台功能</a>
-</p>
+<h1 align="center">Claim Society</h1>
 
 <p align="center">
     <a href="https://github.com/Absolute-Martial/Claim-Society/graphs/commit-activity" target="_blank">
@@ -17,12 +11,7 @@
         <img alt="Release" src="https://img.shields.io/github/v/release/Absolute-Martial/Claim-Society?style=flat&label=Release&color=limegreen"></a>
 </p>
 
-<p align="center">
-  <a href="./README.md"><img alt="README in English" src="https://img.shields.io/badge/English-d9d9d9"></a>
-  <a href="./README_ZH.md"><img alt="简体中文版自述文件" src="https://img.shields.io/badge/简体中文-d9d9d9"></a>
-</p>
-
-**Agentic SOC Platform** 是一个开源的安全运营平台,以 Agentic AI 为核心,让 Agent 主动参与分诊、调查、富化和知识沉淀,帮助安全团队从告警疲劳走向 AI 辅助决策.
+**Claim Society** 是一个开源的安全调查平台，旨在帮助安全团队进行事件分类、调查、丰富和协作，通过 AI 辅助决策提升效率。
 
 ---
 
@@ -88,12 +77,6 @@ MIT 开源许可证,支持完全本地化部署,安全数据不出内网,后端�
 
 ---
 
-## 官方网站
+## 许可证
 
-[https://asp.viperrtp.com/zh/](https://asp.viperrtp.com/zh/)
-
-## 404 星链计划
-
-<img src="./img/logo.png" width="30%">
-
-Agentic SOC Platform 现已加入 [404 星链计划](https://github.com/knownsec/404StarLink)。
+MIT

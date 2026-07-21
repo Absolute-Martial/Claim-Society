@@ -3,7 +3,7 @@
   "title": "Growing Strong",
   "previousVersion": "0.5.0",
   "releaseDocSlug": "0_5_1_Growing_Strong",
-  "releaseDocsBaseUrl": "https://asp.viperrtp.com/release",
+  "releaseDocsBaseUrl": "https://claim-society.pages.dev/release",
   "surfaces": [
     "cli_version",
     "compose_env_example",

@@ -1,15 +1,9 @@
 ![cover](img/img.png)
 
-<h1 align="center">Agentic SOC Platform</h1>
+<h1 align="center">Claim Society</h1>
 
 <p align="center">
-  <a href="https://asp.viperrtp.com/asp/quick-start/deployment/">Quick Start</a> ·
-  <a href="https://asp.viperrtp.com/asp/overview/">Learn More</a> ·
-  <a href="https://asp.viperrtp.com/asp/workspace/case/">Workspace Features</a>
-</p>
-
-<p align="center">
-    <a href="https://github.com/Absolute-Martial/Claim-Society/graphs/commit-activity" target="_blank">
+  <a href="https://github.com/Absolute-Martial/Claim-Society/graphs/commit-activity" target="_blank">
         <img alt="Commits last month" src="https://img.shields.io/github/commit-activity/m/Absolute-Martial/Claim-Society?labelColor=%20%2332b583&color=%20%2312b76a"></a>
     <a href="https://github.com/Absolute-Martial/Claim-Society/" target="_blank">
         <img alt="Issues closed" src="https://img.shields.io/github/issues-search?query=repo%3AAbsolute-Martial%2FClaim-Society%20is%3Aclosed&label=issues%20closed&labelColor=%20%237d89b0&color=%20%235d6b98"></a>
@@ -17,12 +11,7 @@
         <img alt="Release" src="https://img.shields.io/github/v/release/Absolute-Martial/Claim-Society?style=flat&label=Release&color=limegreen"></a>
 </p>
 
-<p align="center">
-  <a href="./README.md"><img alt="README in English" src="https://img.shields.io/badge/English-d9d9d9"></a>
-  <a href="./README_ZH.md"><img alt="简体中文版自述文件" src="https://img.shields.io/badge/简体中文-d9d9d9"></a>
-</p>
-
-**Agentic SOC Platform** is an open-source security operations platform built on Agentic AI, enabling agents to proactively participate in triage, investigation, enrichment, and knowledge accumulation so security teams can move from alert fatigue to AI-assisted decision-making.
+**Claim Society** is an open-source security investigation platform, enabling teams to triage, investigate, enrich, and collaborate on security incidents with AI-assisted decision-making.
 
 ---
 
@@ -88,12 +77,6 @@ MIT licensed, fully local deployment supported. Security data stays inside your 
 
 ---
 
-## Official Website
+## License
 
-[https://asp.viperrtp.com](https://asp.viperrtp.com)
-
-## 404Starlink
-
-<img src="./img/logo.png" width="30%">
-
-Agentic SOC Platform has joined [404Starlink](https://github.com/knownsec/404StarLink)
+MIT

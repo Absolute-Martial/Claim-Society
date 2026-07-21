@@ -1,14 +1,14 @@
 [project]
 name = "asp-cli"
 version = "0.5.1"
-description = "Command line client for Agentic SOC Platform"
+description = "Command line client for Claim Society"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [
-    { name = "Agentic SOC Platform contributors" },
+    { name = "Claim Society contributors" },
 ]
-keywords = ["agentic-soc", "soc", "security", "cli"]
+keywords = ["security", "soc", "cli"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -30,9 +30,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/FunnyWolf/agentic-soc-platform"
-Repository = "https://github.com/FunnyWolf/agentic-soc-platform"
-Issues = "https://github.com/FunnyWolf/agentic-soc-platform/issues"
+Homepage = "https://github.com/Absolute-Martial/Claim-Society"
+Repository = "https://github.com/Absolute-Martial/Claim-Society"
+Issues = "https://github.com/Absolute-Martial/Claim-Society/issues"
 
 [project.scripts]
 asp = "asp_cli.main:run"

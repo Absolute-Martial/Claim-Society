@@ -21,7 +21,7 @@ Required fields:
 | `previousVersion` | Previous release version without `v`; default this from the latest remote `v*` tag unless the user gives a different base. |
 | `baseTag` | Optional override for the commit range base; default is `v<previousVersion>`. |
 | `releaseDocSlug` | Stable release notes slug under `asp-doc/docs/<lang>/release/`. Auto-fill from version/title unless the user requests another slug. |
-| `releaseDocsBaseUrl` | Public release docs base URL, currently `https://asp.viperrtp.com/release`. |
+| `releaseDocsBaseUrl` | Public release docs base URL. |
 | `surfaces` | Named release surfaces managed by `deploy/release_tool.py`. |
 
 Current managed surfaces:

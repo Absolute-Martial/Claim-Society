@@ -1,6 +1,6 @@
-# ASP Backend
+# Claim Society Backend
 
-Django backend for Agentic SOC Platform.
+Django backend for Claim Society.
 
 ## Development
 
@@ -20,17 +20,9 @@ For websocket development, also run the ASGI server:
 
 ## Admin user
 
-ASP admin users are Django superusers and are maintained from the backend command line:
+Admin users are Django superusers and are maintained from the backend command line:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py createsuperuser
 .\.venv\Scripts\python.exe manage.py changepassword <admin-username>
 ```
-
-## Documentation
-
-Product, deployment, and operations documentation lives in the docs site:
-
-- https://asp.viperrtp.com/asp/quick-start/deployment/
-- https://asp.viperrtp.com/asp/quick-start/first-login/
-- https://asp.viperrtp.com/asp/settings/users/

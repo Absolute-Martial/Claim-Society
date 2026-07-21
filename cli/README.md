@@ -1,43 +1,24 @@
-# ASP CLI
+# Claim Society CLI
 
-Command line client for Agentic SOC Platform.
+Command line client for Claim Society.
 
-`asp-cli` provides the `asp` command for SOC analysts and automation agents to authenticate with an ASP server, inspect cases and alerts, add comments, upload files, run playbooks, and query investigation integrations.
+`claim-society-cli` provides CLI commands for SOC analysts and automation agents to authenticate with a Claim Society server, inspect cases and alerts, add comments, upload files, run playbooks, and query investigation integrations.
 
 ## Install
 
 ```powershell
-pipx install asp-cli
-```
-
-## Upgrade
-
-```powershell
-pipx upgrade asp-cli
-```
-
-Install a specific version:
-
-```powershell
-pipx install asp-cli==0.5.0 --force
+pipx install claim-society-cli
 ```
 
 ## Quick start
 
 ```powershell
-asp auth login --api-url https://asp.example.com --api-key asp_xxx
-asp doctor
-asp case list
+claim-society-cli auth login --api-url https://your-server.com --api-key your_api_key
+claim-society-cli case list
 ```
 
-`asp auth login` verifies the API URL and API key against the ASP server before writing local settings.
-
-For automation and skills, prefer stable JSON output:
+For automation, prefer stable JSON output:
 
 ```powershell
-asp case list --output json
+claim-society-cli case list --output json
 ```
-
-## Documentation
-
-Full CLI documentation: https://asp.viperrtp.com/asp/integrations/cli/
