@@ -1,0 +1,1 @@
+pnpm --prefix frontend exec commitlint --edit "$PWD/$1"
