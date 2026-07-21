@@ -1,14 +1,14 @@
 ![cover](img/img.png)
 
-<h1 align="center">Claim Society</h1>
-
-<p align="center">
-  <a href="https://github.com/Absolute-Martial/Claim-Society/graphs/commit-activity" target="_blank">
+<h1 align="center">Claim Society</h1><p align="center">
+    <a href="https://github.com/Absolute-Martial/Claim-Society/graphs/commit-activity" target="_blank">
         <img alt="Commits last month" src="https://img.shields.io/github/commit-activity/m/Absolute-Martial/Claim-Society?labelColor=%20%2332b583&color=%20%2312b76a"></a>
     <a href="https://github.com/Absolute-Martial/Claim-Society/" target="_blank">
         <img alt="Issues closed" src="https://img.shields.io/github/issues-search?query=repo%3AAbsolute-Martial%2FClaim-Society%20is%3Aclosed&label=issues%20closed&labelColor=%20%237d89b0&color=%20%235d6b98"></a>
     <a href="https://github.com/Absolute-Martial/Claim-Society/releases" target="_blank">
         <img alt="Release" src="https://img.shields.io/github/v/release/Absolute-Martial/Claim-Society?style=flat&label=Release&color=limegreen"></a>
+    <a href="https://openai.com/codex" target="_blank">
+        <img alt="Built with Codex" src="https://img.shields.io/badge/Built_with-OpenAI_Codex-412991?style=flat&logo=openai&logoColor=white"></a>
 </p>
 
 **Claim Society** is an open-source security investigation platform, enabling teams to triage, investigate, enrich, and collaborate on security incidents with AI-assisted decision-making.

@@ -9,6 +9,8 @@
         <img alt="Issues closed" src="https://img.shields.io/github/issues-search?query=repo%3AAbsolute-Martial%2FClaim-Society%20is%3Aclosed&label=issues%20closed&labelColor=%20%237d89b0&color=%20%235d6b98"></a>
     <a href="https://github.com/Absolute-Martial/Claim-Society/releases" target="_blank">
         <img alt="Release" src="https://img.shields.io/github/v/release/Absolute-Martial/Claim-Society?style=flat&label=Release&color=limegreen"></a>
+    <a href="https://openai.com/codex" target="_blank">
+        <img alt="Built with Codex" src="https://img.shields.io/badge/Built_with-OpenAI_Codex-412991?style=flat&logo=openai&logoColor=white"></a>
 </p>
 
 **Claim Society** 是一个开源的安全调查平台，旨在帮助安全团队进行事件分类、调查、丰富和协作，通过 AI 辅助决策提升效率。
