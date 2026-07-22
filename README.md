@@ -15,6 +15,241 @@
 
 ---
 
+## Quick Start
+
+Get the platform running in under 5 minutes:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Absolute-Martial/Claim-Society.git
+cd Claim-Society
+
+# 2. Launch with Docker Compose
+docker compose -f development/docker/compose.yaml up -d
+
+# 3. Run database migrations
+docker compose -f development/docker/compose.yaml exec backend python manage.py migrate
+
+# 4. Create an admin account
+docker compose -f development/docker/compose.yaml exec backend bash -c "DJANGO_SUPERUSER_PASSWORD=admin123 python manage.py createsuperuser --noinput --username admin --email admin@example.com"
+
+# 5. Open the app in your browser
+Visit http://localhost:5173
+
+> **Default credentials:** `admin` / `admin123` — change the password after first login.
+```
+
+---
+
+## Prerequisites
+
+| Component | Minimum Version | Required For |
+|-----------|----------------|--------------|
+| Docker & Docker Compose | Docker 24+, Compose 2.24+ | **Recommended** — run everything at once |
+| Python | >= 3.14 | Backend (manual setup) |
+| Node.js | >= 24 | Frontend (manual setup) |
+| pnpm | 10.16.1 (lockfile version) | Frontend dependency management |
+| PostgreSQL | 16+ | Database |
+| Redis | 7+ | Caching, WebSocket channels, async tasks |
+
+> **Tip:** If you don't have Docker, see [Manual Development Setup](#manual-development-setup) below.
+
+---
+
+## Installation
+
+### Option 1: Docker Compose (Recommended)
+
+The fastest way to run the full stack:
+
+```bash
+# Start all services (PostgreSQL, Redis, RustFS S3, Backend, Frontend)
+docker compose -f development/docker/compose.yaml up -d
+
+# View logs
+docker compose -f development/docker/compose.yaml logs -f
+```
+
+The Compose file starts:
+- `postgres` — Database (port 5432)
+- `redis-stack` — Cache + Queue (ports 6379, 8001)
+- `rustfs` — S3-compatible file storage (port 9000)
+- `backend` — Django API (port 8000)
+- `frontend` — Vite dev server with API proxy (port 5173)
+
+### Option 2: Manual Development Setup
+
+#### Backend
+
+```bash
+cd backend
+
+# Create virtual environment and install dependencies
+uv sync
+
+# Configure environment
+cp .env.example .env  # or set environment variables manually
+
+# Run database migrations
+uv run python manage.py migrate
+
+# Start the development server
+uv run python manage.py runserver 0.0.0.0:8000
+
+# (Optional) Start WebSocket server
+uv run python -m uvicorn asp.asgi:application --host 0.0.0.0 --port 8001
+```
+
+**Environment variables** (minimal config):
+
+```bash
+export POSTGRES_HOST=localhost
+export POSTGRES_PORT=5432
+export POSTGRES_DB=asp
+export POSTGRES_USER=postgres
+export POSTGRES_PASSWORD=your_password
+export DJANGO_SECRET_KEY=generate-a-random-secret-key
+export DJANGO_DEBUG=true
+```
+
+#### Frontend
+
+```bash
+cd frontend
+
+# Install dependencies (pnpm required)
+pnpm install
+
+# Start the dev server (proxies /api to localhost:8000)
+pnpm dev
+```
+
+The frontend runs on `http://localhost:5173` by default and automatically proxies API requests to the backend.
+
+### Option 3: Production Deployment
+
+Use the ASP Compose distribution for production:
+
+```bash
+cd deploy/asp-compose
+bash scripts/init.sh
+# Follow the prompts to configure HTTPS, secrets, and custom modules
+docker compose up -d
+```
+
+See the [deployment documentation](./deploy/asp-compose/README.md) for detailed production configuration.
+
+---
+
+## Supported Platforms
+
+### Operating Systems
+
+| OS | Status | Notes |
+|----|--------|-------|
+| **Linux** (Ubuntu 22.04+, Debian 12+, RHEL 9+) | ✅ Fully supported | Primary development and deployment target |
+| **macOS** (Sonoma 14+) | ✅ Fully supported | Intel and Apple Silicon |
+| **Windows** (via WSL2) | ✅ Fully supported | WSL2 with Ubuntu or Debian recommended |
+| **Windows** (native) | ⚠️ Partial | Backend runs; some scripts assume Unix paths |
+
+### Browsers
+
+| Browser | Minimum Version |
+|---------|----------------|
+| Google Chrome | 120+ |
+| Mozilla Firefox | 120+ |
+| Apple Safari | 17+ |
+| Microsoft Edge | 120+ |
+
+### Deployment Targets
+
+- **Docker** — Primary deployment method (recommended for all environments)
+- **Bare metal / VM** — Linux server with Python 3.14+, PostgreSQL, Redis, and a reverse proxy (nginx)
+- **Kubernetes** — Can be containerized for K8s deployments (Helm chart not yet available)
+
+---
+
+## Configuration
+
+Key configuration is managed through environment variables:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `POSTGRES_HOST` | `localhost` | Database server host |
+| `POSTGRES_PORT` | `5432` | Database server port |
+| `POSTGRES_DB` | `asp` | Database name |
+| `POSTGRES_USER` | `postgres` | Database user |
+| `POSTGRES_PASSWORD` | (empty) | Database password |
+| `DJANGO_SECRET_KEY` | (dev default) | Secret key for cryptographic signing |
+| `DJANGO_DEBUG` | `false` | Enable debug mode (`true`/`false`) |
+| `DJANGO_ALLOWED_HOSTS` | `*` | Comma-separated allowed hostnames |
+| `REDIS_HOST` | `localhost` | Redis server host |
+| `REDIS_PORT` | `6379` | Redis server port |
+| `REDIS_PASSWORD` | (empty) | Redis password |
+
+---
+
+## Testing
+
+### Backend Tests
+
+```bash
+cd backend
+
+# Run all tests
+uv run python manage.py test
+
+# Run tests for a specific app
+uv run python manage.py test apps.accounts
+uv run python manage.py test apps.alerts
+uv run python manage.py test apps.cases
+
+# Run with coverage report (install coverage first)
+uv run coverage run --source='.' manage.py test
+uv run coverage report
+```
+
+Test files are located alongside their respective apps:
+```
+backend/apps/accounts/tests.py
+backend/apps/alerts/tests.py
+backend/apps/attachments/tests.py
+backend/apps/audit/tests.py
+backend/apps/common/tests.py
+backend/apps/inbox/tests.py
+backend/apps/settings/tests.py
+backend/apps/webhook/tests.py
+backend/integrations/threat_intel/tests.py
+```
+
+### Frontend Checks
+
+```bash
+cd frontend
+
+# Lint
+pnpm exec eslint .
+
+# Type-check
+pnpm exec tsc -b
+
+# Build (includes type-check + production build)
+pnpm build
+```
+
+> **Note:** Frontend unit tests are being added. For now, run lint and type-check to verify code quality.
+
+### Docker-based Testing
+
+```bash
+# Run backend tests inside the Docker container
+docker compose -f development/docker/compose.yaml exec backend python manage.py test
+```
+
+---
+
+## Architecture
+
 ### Alert Floods, Converged into Actionable Cases
 
 Modules stream SIEM / Webhook alerts, extract IOCs, correlate related signals, and generate Cases, Alerts, and Artifacts so massive log volumes converge into a small number of actionable cases.
